@@ -1,0 +1,173 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Evening Snack Stall</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: url("{% static 'images/street-background.jpg' %}") no-repeat center center/cover;
+            height: 100vh;
+        }
+
+        /* Dark overlay */
+        .overlay {
+            background: rgba(0, 0, 0, 0.6);
+            height: 100%;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ffd700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 5px black;
+        }
+
+        .stall-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            height: 80%;
+            gap: 40px;
+        }
+
+        /* Vendor */
+        .vendor img {
+            height: 320px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
+
+        /* Stall */
+        .stall {
+            background: #8b4513;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px gold;
+            position: relative;
+        }
+
+        /* Lights */
+        .lights {
+            position: absolute;
+            top: -20px;
+            left: 10px;
+            right: 10px;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .bulb {
+            width: 15px;
+            height: 15px;
+            background: yellow;
+            border-radius: 50%;
+            box-shadow: 0 0 10px yellow;
+            animation: blink 1s infinite alternate;
+        }
+
+        @keyframes blink {
+            from { opacity: 1; }
+            to { opacity: 0.4; }
+        }
+
+        /* Snacks */
+        .snacks {
+            display: flex;
+            gap: 15px;
+        }
+
+        .snack {
+            text-align: center;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .snack:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px orange;
+        }
+
+        .snack img {
+            width: 120px;
+            height: 90px;
+            border-radius: 10px;
+        }
+
+        .snack p {
+            margin: 5px 0 0;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="overlay">
+
+    <h1>🌙 Evening Street Snack Stall 🌙</h1>
+
+    <div class="stall-container">
+
+        <!-- Vendor -->
+        <div class="vendor">
+            <img src="{% static 'images/vendor.jpg' %}" alt="Vendor">
+        </div>
+
+        <!-- Stall -->
+        <div class="stall">
+
+            <!-- Lights -->
+            <div class="lights">
+                <div class="bulb"></div>
+                <div class="bulb"></div>
+                <div class="bulb"></div>
+                <div class="bulb"></div>
+                <div class="bulb"></div>
+            </div>
+
+            <!-- Snacks -->
+            <div class="snacks">
+                <div class="snack">
+                    <img src="{% static 'images/panipuri.jpg' %}" alt="Panipuri">
+                    <p>Panipuri</p>
+                </div>
+
+                <div class="snack">
+                    <img src="{% static 'images/samosa.jpg' %}" alt="Samosa">
+                    <p>Samosa</p>
+                </div>
+
+                <div class="snack">
+                    <img src="{% static 'images/sandwhich.jpg' %}" alt="Sandwich">
+                    <p>Sandwich</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        ✨ Fresh • Tasty • Street Style ✨
+    </footer>
+
+</div>
+</body>
+</html>
